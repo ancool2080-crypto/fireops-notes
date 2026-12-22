@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="description" content="火災対応の体系学習ノート(個人用)">
+<meta name="theme-color" content="#b3261e">
+<title>FireOps Notes</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./css/app.css">
+<script>
+  // 保存済みのテーマを最初の描画前に当てる(ちらつき防止)
+  try { const s = JSON.parse(localStorage.getItem('fon:theme-hint') || 'null'); if (s) document.documentElement.dataset.theme = s; } catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#app">本文へ</a>
+<header class="top">
+  <a class="brand" href="#/"><img src="./icons/icon.svg" alt="" width="26" height="26"><span>FireOps Notes</span></a>
+  <nav class="nav" aria-label="メイン">
+    <a href="#/" data-nav="home">ホーム</a>
+    <a href="#/path" data-nav="path">学習</a>
+    <a href="#/cards" data-nav="cards">カード</a>
+    <a href="#/settings" data-nav="settings">設定</a>
+  </nav>
+</header>
+<div id="update" class="update" hidden>新しい版があります <button class="btn small" id="reload" type="button">再読み込み</button></div>
+<main id="app" tabindex="-1"><p class="loading">読み込み中…</p></main>
+<footer class="foot">学習用のノートであり、実運用の指示ではありません。活動は所属消防本部の規程・指揮命令に従ってください。</footer>
+<div id="sheet" class="sheet" aria-hidden="true"></div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
