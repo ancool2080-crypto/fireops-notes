@@ -1,5 +1,5 @@
 // Service Worker(個人版のオフライン対応、DESIGN §7.1)。版と一覧はビルド時に書き込む。
-const VERSION = '2026-12-23-799cd56aa29b';
+const VERSION = '2026-12-24-65dffe169239';
 const FILES = ["./","./css/app.css","./data/content.json","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512-maskable.png","./icons/icon-512.png","./icons/icon.svg","./index.html","./js/anims/lib.js","./js/anims/M1-L01-A3a.js","./js/anims/M1-L01-A3b.js","./js/anims/M1-L02-A1.js","./js/anims/M1-L02-A2.js","./js/anims/M1-L02-A3.js","./js/anims/M1-L03-A1.js","./js/anims/M1-L03-A2.js","./js/anims/M1-L03-A3.js","./js/anims/M1-L04-A1.js","./js/anims/M1-L04-A2.js","./js/anims/M1-L04-A3.js","./js/anims/M1-L05-A1.js","./js/anims/M1-L06-A1.js","./js/anims/M1-L06-A2a.js","./js/anims/M1-L06-A2b.js","./js/anims/M1-L06-A3.js","./js/anims/M1-L07-A3.js","./js/anims/M1-L09-A1.js","./js/anims/M1-L09-A3.js","./js/anims/M2-L01-A1.js","./js/anims/M2-L01-A2.js","./js/anims/M2-L01-A3.js","./js/anims/M2-L01-A4.js","./js/anims/M2-L02-A1.js","./js/anims/M2-L02-A2.js","./js/anims/M2-L02-A4.js","./js/anims/M2-L03-A1.js","./js/anims/M2-L04-A1.js","./js/anims/M2-L04-A2.js","./js/anims/M2-L06-A1.js","./js/anims/M2-L06-A2.js","./js/anims/M2-L06-A4.js","./js/anims/M2-L07-A3.js","./js/crypto.js","./js/main.js","./js/srs.js","./js/store.js","./manifest.webmanifest"];
 const CACHE = `fireops-${VERSION}`;
 
