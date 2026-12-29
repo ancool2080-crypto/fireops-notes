@@ -1,7 +1,7 @@
 // M2-L01 4-1「水はどれだけ熱を奪えるか」の動く図(D-066)
 // 1 L の水: 米国の教本の計算(温める分 1,200 Btu、蒸発の分 8,083 Btu)[S-656 p.132] の比で棒を描き、一定の速さで熱を加える。
 // 筒先の水: 全部が蒸発した場合の MW(換算は本ノートの計算)と、共同住宅の住戸の火災 2〜5 MW [S-034 p.42] を同じ目盛りで比べる。
-// 実際に吸えた熱の値は本文にないので、棒では描かない(「ほとんどは蒸発しないまま流れる」[S-008 p.5] を絵で示す)。
+// 実際に吸えた熱の値は本文にないので、棒では描かない(「消火に役立つのは、かけた水の5〜10%という見積もり」[S-008 p.5] に合わせ、残りが床へ流れる様子を絵で示す)。
 import { svg, rng, ticker, reduceMotion, stageSvg, caseButtons, playControls, defs, flameD, particlePool, smooth } from './lib.js';
 
 export const SHOWS = ['1 L', '20℃', '2.6 MJ', '約6倍', '230 L', '約10 MW', '380 L', '約16 MW', '2〜5 MW'];
@@ -10,7 +10,7 @@ const CASES = [
   { key: 'litre', label: '1 L の水', dur: 9.2,
     result: '沸点の水を蒸気に変える熱は、同じ量の水を沸点まで温める熱の約6倍である。1 Lの水が全部蒸気になると、約2.6 MJを吸う。水は、蒸発したときに最も多くの熱を奪う。' },
   { key: 'nozzle', label: '筒先の水と住戸の火災', dur: 9.6,
-    result: '全部が蒸発すれば、毎分約380 Lで約16 MW、毎分230 Lで約10 MWを吸える。共同住宅の住戸の火災は2〜5 MW程度である。実際には、かけた水のほとんどは蒸発しないまま流れる。水の量が足りないのではなく、水が熱を受け取る場所に届いていないことが多い。火を消すのに要る流量は M2-L03 で扱う。' },
+    result: '全部が蒸発すれば、毎分約380 Lで約16 MW、毎分230 Lで約10 MWを吸える。共同住宅の住戸の火災は2〜5 MW程度である。実際には、かけた水のうち消火に役立つのは5〜10%という見積もりがある。全部が蒸発すれば足りる量でも、水が熱を受け取る場所に届かなければ効かない(本ノートの整理)。火を消すのに要る流量は M2-L03 で扱う。' },
 ];
 
 const WARM = 1200, EVAP = 8083, TOTAL = WARM + EVAP;       // 1ガロンあたりの Btu(比だけを使う)
@@ -28,7 +28,7 @@ export function mount(stage) {
   const root = stageSvg(stage, {
     viewBox: '0 0 400 272',
     title: '水が奪える熱の模式図',
-    desc: '1つめは、1 Lの水に熱を加え続ける図。沸点まで温める熱の棒は短く、蒸発させる熱の棒はその約6倍の長さになる。2つめは、筒先の水が全部蒸発した場合に吸える熱を、共同住宅の住戸の火災の発熱速度と同じ目盛りで比べる図。毎分380 Lで約16 MW、230 Lで約10 MW、火災は2〜5 MW。実際には、かけた水のほとんどは蒸発せずに床を流れる。',
+    desc: '1つめは、1 Lの水に熱を加え続ける図。沸点まで温める熱の棒は短く、蒸発させる熱の棒はその約6倍の長さになる。2つめは、筒先の水が全部蒸発した場合に吸える熱を、共同住宅の住戸の火災の発熱速度と同じ目盛りで比べる図。毎分380 Lで約16 MW、230 Lで約10 MW、火災は2〜5 MW。実際には、消火に役立つのはかけた水の5〜10%という見積もりがあり、残りが床を流れる様子で描く。',
   });
   const ids = defs(root);
   const T = (parent, attrs, text = '') => { const e = svg('text', { 'font-size': 14, style: 'fill: var(--an-label)', ...attrs }, parent); e.textContent = text; return e; };
@@ -64,7 +64,7 @@ export function mount(stage) {
   svg('path', { d: 'M22,74 H52', style: 'stroke: var(--an-hose)', 'stroke-width': 6, 'stroke-linecap': 'round' }, gN);
   svg('path', { d: 'M50,68 L70,64 V80 L50,78 Z', style: 'fill: var(--an-crew)' }, gN);
   T(gN, { x: 28, y: 58 }, '筒先');
-  const runoff = T(gN, { x: 180, y: 104, 'text-anchor': 'middle', 'font-weight': 700 }, 'ほとんどは流れる');
+  const runoff = T(gN, { x: 180, y: 104, 'text-anchor': 'middle', 'font-weight': 700 }, '役立たなかった水');
   const row = (y, name) => T(gN, { x: 88, y: y + 14, 'text-anchor': 'end' }, name);
   row(ROWS[0], '住戸の火災'); row(ROWS[1], '毎分230 L'); row(ROWS[2], '毎分380 L');
   svg('line', { x1: MW.x0, x2: MW.x0, y1: ROWS[0] - 5, y2: ROWS[2] + 24, style: 'stroke: var(--an-wall)', 'stroke-width': 2 }, gN);
@@ -100,8 +100,8 @@ export function mount(stage) {
     flame.setAttribute('d', flameD(298, 358, FLOOR - 16, 48 - 2 * wob));
     pool.setAttribute('d', run > 0 ? `M300,${FLOOR - 2} H${(296 - 262 * run).toFixed(1)} Q${(292 - 262 * run).toFixed(1)},${FLOOR - 7} ${(306 - 262 * run).toFixed(1)},${FLOOR - 8} H300 Z` : '');
     runoff.setAttribute('opacity', smooth(0.4, 0.8, run).toFixed(2));
-    line1.textContent = t <= 0 ? '筒先の水が吸える熱と、火災の熱を比べる' : t < 1.8 ? '住戸の火災が出す熱' : t < 5 ? '水が全部蒸発すれば、火災の熱より大きい' : 'かけた水のほとんどは、蒸発しないまま流れる';
-    line2.textContent = t < 7 ? '' : '熱を受け取る場所に、水が届いていない';
+    line1.textContent = t <= 0 ? '筒先の水が吸える熱と、火災の熱を比べる' : t < 1.8 ? '住戸の火災が出す熱' : t < 5 ? '水が全部蒸発すれば、火災の熱より大きい' : '消火に役立つのは、かけた水の5〜10%という見積もり';
+    line2.textContent = t < 7 ? '' : '熱を受け取る場所に、水を届かせる';
   }
   function draw() {
     gL.setAttribute('display', key === 'litre' ? 'inline' : 'none'); gN.setAttribute('display', key === 'nozzle' ? 'inline' : 'none');

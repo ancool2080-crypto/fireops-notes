@@ -1,6 +1,6 @@
 // M2-L06 4-1「玄関を開けた瞬間から」の動く図(D-066)
 // 玄関を開けると流路ができて火が大きくなる。流路の入口に近い所の条件はよくなる [S-009 pp.1, 395]。
-// 放水を始めるまで扉を必要な分だけに保つと、火に向かう空気を抑えられる [S-008 pp.130-131]。
+// 放水を始めるまで扉を必要な分だけに保つと、火に向かう空気を抑えうる [S-008 pp.130-131]。
 // 3つめの場面の時間は実験7・8・9の値 [S-009 p.308]。1つめと2つめの時間は決めて描いたもので、値は出さない。
 import { svg, rng, ticker, reduceMotion, stageSvg, caseButtons, playControls, defs, flameD, particlePool, smooth, arrowMarker, pathFlow } from './lib.js';
 
