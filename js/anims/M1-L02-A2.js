@@ -1,7 +1,7 @@
 // M1-L02 4-2「燃料支配と換気支配」の動く図(D-066)
 // 定義の表(扉を開けると)[S-034 pp.13, 18, 36] と、換気支配の区画の経過のうち再成長・脈動 [S-034 pp.115-121] を、部屋の断面で動かす模式図。
 // 「酸素」「火勢」の目盛りは増えるか減るかの向きだけを示し、量は表さない。数値は出さない(SHOWS は空)。
-// バックドラフト(数秒で爆発的に燃える)は描かない(M1-L04 の図で扱う)。
+// バックドラフト(一気に爆発的に燃える)は描かない(M1-L04 の図で扱う)。
 import { svg, rng, ticker, reduceMotion, stageSvg, caseButtons, playControls, meter, defs, flameD, particlePool, smooth } from './lib.js';
 
 export const SHOWS = [];
